@@ -334,6 +334,8 @@ class Model(nn.Module):
         x_mark_list = []
         if x_mark_enc is not None:
             for i, x, x_mark in zip(range(len(x_enc)), x_enc, x_mark_enc):
+                if x.dim() == 2:
+                    x = x.unsqueeze(-1)  # Thêm chiều N=1: (B, T) -> (B, T, 1)
                 B, T, N = x.size()
                 x = self.normalize_layers[i](x, 'norm')
                 if self.channel_independence:
@@ -346,6 +348,8 @@ class Model(nn.Module):
                     x_mark_list.append(x_mark)
         else:
             for i, x in zip(range(len(x_enc)), x_enc, ):
+                if x.dim() == 2:
+                    x = x.unsqueeze(-1)  # Thêm chiều N=1: (B, T) -> (B, T, 1)
                 B, T, N = x.size()
                 x = self.normalize_layers[i](x, 'norm')
                 if self.channel_independence:

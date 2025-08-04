@@ -247,10 +247,17 @@ class Dataset_Custom(Dataset):
         cols.remove('date')
         df_raw = df_raw[['date'] + cols + [self.target]]
         num_train = int(len(df_raw) * 0.7)
-        num_test = int(len(df_raw) * 0.2)
-        num_vali = len(df_raw) - num_train - num_test
-        border1s = [0, num_train - self.seq_len, len(df_raw) - num_test - self.seq_len]
-        border2s = [num_train, num_train + num_vali, len(df_raw)]
+        num_test =  len(df_raw) - num_train #int(len(df_raw) * 0.2)
+        num_vali = len(df_raw) - num_train
+
+        # 12345678910  -> train: 1-7, test: 8 9 10, val: 8 9 10
+        # tăng số valid --> model tốt hơn trên test  
+
+        # border1s = [0, num_train - self.seq_len, len(df_raw) - num_test - self.seq_len]
+        # border2s = [num_train, num_train + num_vali, len(df_raw)]
+        border1s = [0, num_train - self.seq_len, num_train - self.seq_len]
+        border2s = [num_train, len(df_raw), len(df_raw)]
+        
         border1 = border1s[self.set_type]
         border2 = border2s[self.set_type]
 

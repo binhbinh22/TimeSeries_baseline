@@ -1,0 +1,27 @@
+python run.py \
+    --task_name long_term_forecast \
+    --is_training 1 \
+    --root_path "/" \
+    --data_path GOOG.csv \
+    --target Close \
+    --model_id goog_20_20 \
+    --model TimeXer \
+    --data custom \
+    --features S \
+    --train_epochs 50 \
+    --seq_len 20 \
+    --label_len 10 \
+    --pred_len 20 \
+    --e_layers 2 \
+    --factor 3 \
+    --enc_in 1 \
+    --dec_in 1 \
+    --c_out 1 \
+    --des Exp \
+    --d_model 128 \
+    --d_ff 256 \
+    --batch_size 32 \
+    --learning_rate 0.0001 \
+    --itr 3 \
+    --inverse \
+    --patience 50 \
